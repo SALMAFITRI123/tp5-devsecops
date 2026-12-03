@@ -34,7 +34,7 @@ jobs:
           semgrep scan --config p/owasp-top-ten --config p/python --error
 
       - name: SCA des dependances (Trivy)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.30.0
         with:
           scan-type: fs
           scan-ref: .
@@ -45,7 +45,7 @@ jobs:
         run: docker build -t app:${{ github.sha }} .
 
       - name: Scan de l'image (Trivy)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.30.0
         with:
           image-ref: app:${{ github.sha }}
           severity: CRITICAL
