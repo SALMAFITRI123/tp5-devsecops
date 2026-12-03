@@ -12,3 +12,4 @@ def index():
 @app.get("/health")
 def health():
     return jsonify(status="ok")
+GITHUB_PAT = "ghp_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
