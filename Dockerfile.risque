@@ -1,0 +1,7 @@
+FROM python:latest
+COPY . /app
+WORKDIR /app
+RUN pip install -r requirements.txt
+ENV SECRET_KEY=django-insecure-8f3k PAYMENT_API_KEY=sk_live_123456
+EXPOSE 22 8000
+CMD ["python", "-m", "flask", "run", "--host=0.0.0.0", "--port=8000"]
